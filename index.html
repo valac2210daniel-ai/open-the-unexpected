@@ -71,7 +71,7 @@
         <div class="status" id="checkoutStatus" role="status"></div>
       </div>
       <div class="hero-image">
-        <img id="mainProductImage" src="images/novaro-diffuser-01.webp" alt="NOVARO 3D car aroma diffuser">
+        <img id="mainProductImage" src="novaro-diffuser-01.webp" alt="NOVARO 3D car aroma diffuser">
       </div>
     </section>
 
@@ -79,14 +79,14 @@
       <h2>FIND YOUR STYLE</h2>
       <p class="sub">Explore the product from different angles and discover the available designs.</p>
       <div class="thumbs">
-        <button class="thumb active" type="button" data-image="novaro-diffuser-01.webp" aria-label="View product image 1"><img src="images/novaro-diffuser-01.webp" alt="NOVARO diffuser design 1"></button>
-        <button class="thumb" type="button" data-image="novaro-diffuser-02.webp" aria-label="View product image 2"><img src="images/novaro-diffuser-02.webp" alt="NOVARO diffuser design 2"></button>
-        <button class="thumb" type="button" data-image="novaro-diffuser-03.webp" aria-label="View product image 3"><img src="images/novaro-diffuser-03.webp" alt="NOVARO diffuser design 3"></button>
-        <button class="thumb" type="button" data-image="novaro-diffuser-04.jpg" aria-label="View product image 4"><img src="images/novaro-diffuser-04.jpg" alt="NOVARO diffuser design 4"></button>
-        <button class="thumb" type="button" data-image="novaro-diffuser-05.jpg" aria-label="View product image 5"><img src="images/novaro-diffuser-05.jpg" alt="NOVARO diffuser design 5"></button>
-        <button class="thumb" type="button" data-image="novaro-diffuser-06.jpg" aria-label="View product image 6"><img src="images/novaro-diffuser-06.jpg" alt="NOVARO diffuser design 6"></button>
-        <button class="thumb" type="button" data-image="novaro-diffuser-07.webp" aria-label="View product image 7"><img src="images/novaro-diffuser-07.webp" alt="NOVARO diffuser design 7"></button>
-        <button class="thumb" type="button" data-image="novaro-diffuser-08.webp" aria-label="View product image 8"><img src="images/novaro-diffuser-08.webp" alt="NOVARO diffuser design 8"></button>
+        <button class="thumb active" type="button" data-image="novaro-diffuser-01.webp" aria-label="View product image 1"><img src="novaro-diffuser-01.webp" alt="NOVARO diffuser design 1"></button>
+        <button class="thumb" type="button" data-image="novaro-diffuser-02.webp" aria-label="View product image 2"><img src="novaro-diffuser-02.webp" alt="NOVARO diffuser design 2"></button>
+        <button class="thumb" type="button" data-image="novaro-diffuser-03.webp" aria-label="View product image 3"><img src="novaro-diffuser-03.webp" alt="NOVARO diffuser design 3"></button>
+        <button class="thumb" type="button" data-image="novaro-diffuser-04.jpg" aria-label="View product image 4"><img src="novaro-diffuser-04.jpg" alt="NOVARO diffuser design 4"></button>
+        <button class="thumb" type="button" data-image="novaro-diffuser-05.jpg" aria-label="View product image 5"><img src="novaro-diffuser-05.jpg" alt="NOVARO diffuser design 5"></button>
+        <button class="thumb" type="button" data-image="novaro-diffuser-06.jpg" aria-label="View product image 6"><img src="novaro-diffuser-06.jpg" alt="NOVARO diffuser design 6"></button>
+        <button class="thumb" type="button" data-image="novaro-diffuser-07.webp" aria-label="View product image 7"><img src="novaro-diffuser-07.webp" alt="NOVARO diffuser design 7"></button>
+        <button class="thumb" type="button" data-image="novaro-diffuser-08.webp" aria-label="View product image 8"><img src="novaro-diffuser-08.webp" alt="NOVARO diffuser design 8"></button>
       </div>
     </section>
 
@@ -115,7 +115,7 @@
 
     document.querySelectorAll(".thumb").forEach((thumb) => {
       thumb.addEventListener("click", () => {
-        document.getElementById("mainProductImage").src = "images/" + thumb.dataset.image;
+        document.getElementById("mainProductImage").src = thumb.dataset.image;
         document.querySelectorAll(".thumb").forEach((item) => item.classList.remove("active"));
         thumb.classList.add("active");
       });
