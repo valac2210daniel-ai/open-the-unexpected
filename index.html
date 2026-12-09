@@ -75,16 +75,16 @@
         <div class="small-note">Special Christmas price · Select your model, colour and size.</div>
         <a class="button" href="#collection">SHOP THE COLLECTION</a>
       </div>
-      <div class="hero-image"><img src="veloria-model-01.webp" alt="VELORIA winter boots — model 01"></div>
+      <div class="hero-image"><img id="heroModelImage" src="veloria-model-01-brown.webp" alt="VELORIA winter boots — model 01"></div>
     </section>
     <section class="collection" id="collection">
       <div class="section-heading"><div class="eyebrow">THE VELORIA EDIT</div><h2>Find Your Winter Pair</h2><p>Choose your favourite design, colour and size.</p></div>
       <div class="products">
         <article class="product">
-          <img class="product-photo" src="veloria-model-01.webp" alt="VELORIA Model 01 winter boots">
+          <img class="product-photo" id="modelPhoto1" src="veloria-model-01-brown.webp" alt="VELORIA Model 01 winter boots">
           <div class="product-info"><div class="model-tag">MODEL 01</div><h3>Classic Cozy Boots</h3><div class="description">Soft-look finish, fluffy trim and a decorative side button.</div>
             <div class="product-price"><del>€49.99</del><strong>€14.99</strong></div>
-            <div class="fields"><label>COLOUR<select id="color1"><option>Brown</option><option>Black</option></select></label><label>SIZE<select id="size1"><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option></select></label></div>
+            <div class="fields"><label>COLOUR<select id="color1" onchange="changeModel1Color()"><option>Brown</option><option>Black</option></select></label><label>SIZE<select id="size1"><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option></select></label></div>
             <button class="button" onclick="startCheckout(this,1)">ORDER NOW · €14.99</button><div class="checkout-status" id="status1" role="status"></div>
           </div>
         </article>
@@ -119,6 +119,17 @@
     // Before going live, configure the Worker and Creem with these three product keys.
     const WORKER_URL = "https://otu-payment-backend.valac2210daniel.workers.dev";
     const PRODUCT_KEYS = {1:"veloria_model_1",2:"veloria_model_2",3:"veloria_model_3"};
+    // Change Model 01 product photos when the selected colour changes.
+    function changeModel1Color() {
+      const colour = document.getElementById("color1").value;
+      const image = colour === "Black"
+        ? "veloria-model-01-black.webp"
+        : "veloria-model-01-brown.webp";
+
+      document.getElementById("modelPhoto1").src = image;
+      document.getElementById("heroModelImage").src = image;
+    }
+
     async function startCheckout(button, model) {
       const status = document.getElementById("status" + model);
       const original = button.textContent;
@@ -143,6 +154,10 @@
         button.textContent = original;
       }
     }
+
+    // Make the inline HTML button handlers accessible globally.
+    window.startCheckout = startCheckout;
+    window.changeModel1Color = changeModel1Color;
   </script>
 </body>
 </html>
