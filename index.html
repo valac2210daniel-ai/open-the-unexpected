@@ -97,10 +97,10 @@
           </div>
         </article>
         <article class="product">
-          <img class="product-photo" src="veloria-model-03.webp" alt="VELORIA Model 03 winter snow boots">
+          <img class="product-photo" id="modelPhoto3" src="veloria-model-03-cream.webp" alt="VELORIA Model 03 winter snow boots">
           <div class="product-info"><div class="model-tag">MODEL 03</div><h3>Winter Snow Boots</h3><div class="description">A warm padded design with a practical side zip and grippy-look sole.</div>
             <div class="product-price"><del>€49.99</del><strong>€14.99</strong></div>
-            <div class="fields"><label>COLOUR<select id="color3"><option>Cream</option><option>Black</option><option>White</option></select></label><label>SIZE<select id="size3"><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option></select></label></div>
+            <div class="fields"><label>COLOUR<select id="color3" onchange="changeModel3Color()"><option>Cream</option><option>Black</option><option>White</option></select></label><label>SIZE<select id="size3"><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option></select></label></div>
             <button class="button" onclick="startCheckout(this,3)">ORDER NOW · €14.99</button><div class="checkout-status" id="status3" role="status"></div>
           </div>
         </article>
@@ -141,6 +141,17 @@
       document.getElementById("modelPhoto2").src = images[colour];
     }
 
+    // Change Model 03 product photo when the selected colour changes.
+    function changeModel3Color() {
+      const colour = document.getElementById("color3").value;
+      const images = {
+        "Cream": "veloria-model-03-cream.webp",
+        "Black": "veloria-model-03-black.webp",
+        "White": "veloria-model-03-white.webp"
+      };
+      document.getElementById("modelPhoto3").src = images[colour];
+    }
+
     async function startCheckout(button, model) {
       const status = document.getElementById("status" + model);
       const original = button.textContent;
@@ -170,6 +181,7 @@
     window.startCheckout = startCheckout;
     window.changeModel1Color = changeModel1Color;
     window.changeModel2Color = changeModel2Color;
+    window.changeModel3Color = changeModel3Color;
   </script>
 </body>
 </html>
