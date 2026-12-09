@@ -3,165 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10251d">
-  <meta name="description" content="NOVARO Christmas offer: 3D Car Aroma Diffuser now €14.99, reduced from €49.99.">
-  <title>NOVARO | Christmas Special</title>
+  <meta name="theme-color" content="#f7f3ed">
+  <meta name="description" content="VELORIA Winter Collection — three cozy winter boot styles. Christmas special offer €14.99.">
+  <title>VELORIA | Winter Collection</title>
   <style>
-    :root{--bg:#081a14;--panel:#10271e;--text:#fffaf0;--muted:#c0c9c1;--gold:#e2bd70;--line:#294638;--red:#b93636;--green:#153b2b}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1c4934 0%,var(--bg) 58%);color:var(--text);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+    :root{--bg:#f7f3ed;--paper:#fffdf9;--ink:#24211e;--muted:#77716a;--gold:#a8895d;--line:#e8dfd3;--dark:#26221e;--sale:#8e302d}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
     a{color:inherit;text-decoration:none}
-    .topbar{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-    .brand{font-size:23px;font-weight:800;letter-spacing:5px}
-    .brand span{color:var(--gold)}
+    .announcement{background:var(--dark);color:#fff;text-align:center;padding:11px 14px;font-size:10px;font-weight:700;letter-spacing:2px}
+    .announcement span{color:#e4cda9}
+    .topbar{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--line)}
+    .brand{font-family:Georgia,serif;font-size:28px;letter-spacing:6px;font-weight:700}.brand span{color:var(--gold)}
     .topnote{font-size:10px;letter-spacing:2px;color:var(--muted)}
-    .holiday-strip{background:linear-gradient(90deg,#8e2525,#b93636,#8e2525);color:#fff8e8;text-align:center;padding:11px 14px;font-size:10px;font-weight:800;letter-spacing:2px}
-    .holiday-strip span{color:#f6d98f}
-    .christmas-badge{display:inline-flex;align-items:center;gap:8px;background:#173d2c;border:1px solid #b93636;color:#f6dfad;padding:9px 13px;font-size:10px;font-weight:800;letter-spacing:1.5px;margin-top:20px}
-    .price-row{gap:12px;flex-wrap:wrap}
-    .old-price{font-size:23px;color:#aab5ac;text-decoration:line-through;text-decoration-color:#d65a5a;text-decoration-thickness:2px;font-weight:500}
-    .sale-tag{background:#b93636;color:#fff;padding:6px 9px;font-size:10px;font-weight:900;letter-spacing:1px;border-radius:2px}
-    .snow{pointer-events:none;position:fixed;inset:0;z-index:5;opacity:.48;background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 90px 80px,#fff 98%,transparent),radial-gradient(2px 2px at 150px 150px,#fff 98%,transparent),radial-gradient(1px 1px at 220px 40px,#fff 98%,transparent);background-size:260px 190px;animation:snowfall 18s linear infinite}
-    @keyframes snowfall{from{background-position:0 -190px}to{background-position:0 190px}}
-    .hero{max-width:1240px;margin:auto;padding:70px 6% 85px;display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
-    .eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);font-weight:bold}
-    h1{font-size:clamp(42px,6vw,72px);line-height:.99;letter-spacing:-3px;margin:22px 0}
-    h1 span{color:var(--gold)}
-    .lead{max-width:540px;color:var(--muted);font-size:16px;line-height:1.8}
-    .price-row{display:flex;align-items:baseline;gap:14px;margin:28px 0 8px}
-    .price{font-size:42px;font-weight:800}
-    .once{font-size:10px;letter-spacing:2px;color:var(--muted)}
-    .buy{display:inline-flex;align-items:center;justify-content:center;min-width:230px;margin-top:22px;padding:18px 28px;background:linear-gradient(135deg,#e7c77f,#c99b4e);color:#102016;font-size:11px;font-weight:900;letter-spacing:2px;border:0;cursor:pointer;transition:.2s}
-    .buy:hover{background:#e0c18d;transform:translateY(-2px)}
-    .buy:disabled{opacity:.6;cursor:wait;transform:none}
-    .secure{font-size:10px;color:var(--muted);margin-top:15px;letter-spacing:.7px}
-    .hero-image{position:relative}
-    .hero-image:before{content:"";position:absolute;inset:10% 5%;background:radial-gradient(ellipse,#d1ae6245,transparent 70%);filter:blur(25px)}
-    .hero-image img{position:relative;width:100%;max-height:560px;object-fit:contain;display:block}
-    .gallery{max-width:1180px;margin:auto;padding:15px 6% 75px}
-    .gallery h2,.details h2{text-align:center;font-size:clamp(28px,4vw,42px);margin:0}
-    .sub{text-align:center;color:var(--muted);font-size:13px;line-height:1.7;margin:13px auto 32px;max-width:620px}
-    .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-    .thumb{background:#111318;border:1px solid var(--line);padding:10px;cursor:pointer;transition:.2s}
-    .thumb:hover,.thumb.active{border-color:var(--gold)}
-    .thumb img{width:100%;height:190px;object-fit:contain;display:block}
-    .details{max-width:1040px;margin:auto;padding:70px 6%;border-top:1px solid var(--line)}
-    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:35px}
-    .feature{background:var(--panel);border:1px solid var(--line);padding:25px;text-align:center}
-    .feature b{display:block;color:var(--gold);font-size:11px;letter-spacing:2px;margin-bottom:10px}
-    .feature p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
-    .bottom-cta{text-align:center;padding:65px 20px 75px;background:linear-gradient(180deg,#0b2118,#173b2b);border-top:1px solid #315b43;border-bottom:1px solid #315b43}
-    .bottom-cta h2{font-size:clamp(28px,4vw,42px);margin:0 0 12px}
-    .bottom-cta p{color:var(--muted);font-size:13px}
-    .status{display:none;max-width:540px;margin:18px auto 0;padding:13px;border:1px solid var(--line);color:#fff;font-size:13px;line-height:1.5}
-    footer{padding:25px;text-align:center;border-top:1px solid var(--line);color:#858990;font-size:10px;letter-spacing:1px}
-    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:20px;padding-top:48px}.hero-copy{order:1}.hero-image{order:0;max-width:520px;margin:auto}.hero-image img{max-height:380px}.thumbs{grid-template-columns:repeat(2,1fr)}.thumb img{height:160px}.features{grid-template-columns:1fr}}
-    @media(max-width:480px){.topbar{padding:0 5%;height:65px}.brand{font-size:19px}.topnote{font-size:8px;letter-spacing:1px}.hero{padding:35px 6% 55px}h1{letter-spacing:-2px}.price{font-size:36px}.buy{width:100%}.gallery{padding-bottom:55px}}
+    .hero{display:grid;grid-template-columns:1fr 1fr;min-height:470px;background:#eee6dc}
+    .hero-copy{padding:65px 9% 60px 14%;display:flex;flex-direction:column;justify-content:center}
+    .eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:700}
+    .christmas{display:inline-block;margin:18px 0 12px;padding:9px 13px;background:#8e302d;color:#fff;font-size:10px;font-weight:700;letter-spacing:1.5px;width:max-content}
+    h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,68px);line-height:1.02;letter-spacing:-2px;margin:8px 0 18px}h1 em{font-style:normal;color:var(--gold)}
+    .lead{font-size:15px;line-height:1.8;color:#625c55;max-width:470px}
+    .price-row{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:20px 0 8px}
+    .old-price{font-size:21px;color:#89817a;text-decoration:line-through;text-decoration-color:#a43b35;text-decoration-thickness:2px}
+    .price{font-size:37px;font-weight:800;color:var(--sale)}
+    .discount{background:var(--sale);color:#fff;padding:7px 10px;font-size:10px;font-weight:800;letter-spacing:1px}
+    .small-note{font-size:11px;color:var(--muted);margin:4px 0 22px}
+    .button{display:inline-flex;justify-content:center;align-items:center;border:0;background:var(--dark);color:white;padding:16px 24px;font-size:11px;font-weight:800;letter-spacing:2px;cursor:pointer;min-height:49px}
+    .button:hover{background:var(--sale)}.button:disabled{opacity:.6;cursor:wait}
+    .hero-image{min-height:470px;background:#ddd4c8;overflow:hidden}
+    .hero-image img{width:100%;height:100%;max-height:590px;object-fit:contain;display:block}
+    .collection{padding:72px 7% 82px;max-width:1400px;margin:auto}
+    .section-heading{text-align:center;margin-bottom:40px}.section-heading .eyebrow{margin-bottom:12px}
+    h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,4vw,46px);margin:0 0 12px}
+    .section-heading p{color:var(--muted);font-size:14px}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .product{background:var(--paper);border:1px solid var(--line)}
+    .product-photo{width:100%;aspect-ratio:1/1;object-fit:contain;display:block;background:#f0ebe4}
+    .product-info{padding:21px}.model-tag{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:800}
+    .product h3{font-family:Georgia,serif;font-weight:400;font-size:25px;margin:9px 0}
+    .description{font-size:12px;line-height:1.7;color:var(--muted);min-height:40px}
+    .product-price{display:flex;align-items:center;gap:10px;margin:16px 0}
+    .product-price del{color:#928b84;font-size:15px}.product-price strong{font-size:25px;color:var(--sale)}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+    label{font-size:10px;color:var(--muted);letter-spacing:1px}
+    select{width:100%;margin-top:6px;padding:11px 9px;border:1px solid var(--line);background:#fffdf9;color:var(--ink);font-size:12px}
+    .product .button{width:100%}
+    .checkout-status{display:none;margin-top:12px;font-size:12px;color:var(--sale);line-height:1.5}
+    .benefits{background:#ede5da;padding:45px 7%;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+    .benefit strong{font-family:Georgia,serif;font-size:19px;font-weight:400}
+    .benefit p{font-size:11px;color:var(--muted);line-height:1.6}
+    .bottom-cta{text-align:center;padding:65px 20px;background:var(--paper)}
+    .bottom-cta p{color:var(--muted);font-size:14px;margin:12px 0 24px}
+    footer{background:var(--dark);color:#d9d0c5;text-align:center;padding:24px;font-size:9px;letter-spacing:2px}
+    @media(max-width:850px){.hero{grid-template-columns:1fr}.hero-copy{padding:50px 8%}.hero-image{min-height:340px;max-height:430px}.products{grid-template-columns:1fr 1fr}.collection{padding:55px 5%}}
+    @media(max-width:560px){.topbar{height:65px;padding:0 5%}.brand{font-size:23px}.topnote{font-size:8px}.products{grid-template-columns:1fr}.benefits{grid-template-columns:1fr;gap:22px}.hero-image{min-height:300px}}
   </style>
 </head>
 <body>
-  <div class="snow" aria-hidden="true"></div>
-  <div class="holiday-strip">✦ <span>THE NOVARO CHRISTMAS SPECIAL</span> ✦ A LITTLE EXTRA MAGIC FOR EVERY DRIVE</div>
+  <div class="announcement"><span>VELORIA CHRISTMAS EDIT</span> &nbsp;·&nbsp; SPECIAL WINTER OFFER — €14.99</div>
   <header class="topbar">
-    <a class="brand" href="#">NOVA<span>RO</span></a>
-    <div class="topnote">DESIGNED FOR THE DRIVE</div>
+    <a class="brand" href="#">VELO<span>RIA</span></a>
+    <div class="topnote">ELEGANCE IN EVERY STEP</div>
   </header>
-
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow">NOVARO · HOLIDAY EDITION</div>
-        <div class="christmas-badge">🎄 CHRISTMAS SPECIAL OFFER</div>
-        <h1>MAKE EVERY<br><span>DRIVE DISTINCT.</span></h1>
-        <p class="lead">A 3D car-inspired aroma diffuser that adds a distinctive touch to your car interior, with an atmospheric mist effect and a design made to stand out.</p>
-        <div class="price-row"><div class="old-price">€49.99</div><div class="price">€14.99</div><div class="sale-tag">SAVE 70%</div></div>
-        <div class="once">Christmas price · One-time payment</div>
-        <div class="once">A statement piece for your everyday drive.</div>
-        <button class="buy" id="buyButton" type="button">BUY NOW</button>
-        <div class="secure">SECURE CHECKOUT · PAYMENT PROCESSED BY CREEM</div>
-        <div class="status" id="checkoutStatus" role="status"></div>
+        <div class="eyebrow">WINTER COLLECTION 2026</div>
+        <div class="christmas">✦ CHRISTMAS SPECIAL OFFER ✦</div>
+        <h1>WARMTH WITH<br><em>EFFORTLESS STYLE.</em></h1>
+        <p class="lead">Discover your winter favourites. Three cozy designs, soft warm lining and timeless seasonal style — made to complete your cold-weather look.</p>
+        <div class="price-row"><span class="old-price">€49.99</span><span class="price">€14.99</span><span class="discount">70% OFF</span></div>
+        <div class="small-note">Special Christmas price · Select your model, colour and size.</div>
+        <a class="button" href="#collection">SHOP THE COLLECTION</a>
       </div>
-      <div class="hero-image">
-        <img id="mainProductImage" src="novaro-diffuser-01.webp" alt="NOVARO 3D car aroma diffuser">
+      <div class="hero-image"><img src="veloria-model-01.webp" alt="VELORIA winter boots — model 01"></div>
+    </section>
+    <section class="collection" id="collection">
+      <div class="section-heading"><div class="eyebrow">THE VELORIA EDIT</div><h2>Find Your Winter Pair</h2><p>Choose your favourite design, colour and size.</p></div>
+      <div class="products">
+        <article class="product">
+          <img class="product-photo" src="veloria-model-01.webp" alt="VELORIA Model 01 winter boots">
+          <div class="product-info"><div class="model-tag">MODEL 01</div><h3>Classic Cozy Boots</h3><div class="description">Soft-look finish, fluffy trim and a decorative side button.</div>
+            <div class="product-price"><del>€49.99</del><strong>€14.99</strong></div>
+            <div class="fields"><label>COLOUR<select id="color1"><option>Brown</option><option>Black</option></select></label><label>SIZE<select id="size1"><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option></select></label></div>
+            <button class="button" onclick="startCheckout(this,1)">ORDER NOW · €14.99</button><div class="checkout-status" id="status1" role="status"></div>
+          </div>
+        </article>
+        <article class="product">
+          <img class="product-photo" src="veloria-model-02.webp" alt="VELORIA Model 02 fluffy winter boots">
+          <div class="product-info"><div class="model-tag">MODEL 02</div><h3>Fluffy Cuff Boots</h3><div class="description">A plush statement cuff with a cozy winter silhouette.</div>
+            <div class="product-price"><del>€49.99</del><strong>€14.99</strong></div>
+            <div class="fields"><label>COLOUR<select id="color2"><option>Cream / Grey</option><option>Brown</option><option>Black</option></select></label><label>SIZE<select id="size2"><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option></select></label></div>
+            <button class="button" onclick="startCheckout(this,2)">ORDER NOW · €14.99</button><div class="checkout-status" id="status2" role="status"></div>
+          </div>
+        </article>
+        <article class="product">
+          <img class="product-photo" src="veloria-model-03.webp" alt="VELORIA Model 03 winter snow boots">
+          <div class="product-info"><div class="model-tag">MODEL 03</div><h3>Winter Snow Boots</h3><div class="description">A warm padded design with a practical side zip and grippy-look sole.</div>
+            <div class="product-price"><del>€49.99</del><strong>€14.99</strong></div>
+            <div class="fields"><label>COLOUR<select id="color3"><option>Cream</option><option>Black</option><option>White</option></select></label><label>SIZE<select id="size3"><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option></select></label></div>
+            <button class="button" onclick="startCheckout(this,3)">ORDER NOW · €14.99</button><div class="checkout-status" id="status3" role="status"></div>
+          </div>
+        </article>
       </div>
     </section>
-
-    <section class="gallery">
-      <h2>FIND YOUR STYLE</h2>
-      <p class="sub">A little festive inspiration. Explore the product from different angles and discover the available designs.</p>
-      <div class="thumbs">
-        <button class="thumb active" type="button" data-image="novaro-diffuser-01.webp" aria-label="View product image 1"><img src="novaro-diffuser-01.webp" alt="NOVARO diffuser design 1"></button>
-        <button class="thumb" type="button" data-image="novaro-diffuser-02.webp" aria-label="View product image 2"><img src="novaro-diffuser-02.webp" alt="NOVARO diffuser design 2"></button>
-        <button class="thumb" type="button" data-image="novaro-diffuser-03.webp" aria-label="View product image 3"><img src="novaro-diffuser-03.webp" alt="NOVARO diffuser design 3"></button>
-        <button class="thumb" type="button" data-image="novaro-diffuser-04.jpg" aria-label="View product image 4"><img src="novaro-diffuser-04.jpg" alt="NOVARO diffuser design 4"></button>
-        <button class="thumb" type="button" data-image="novaro-diffuser-05.jpg" aria-label="View product image 5"><img src="novaro-diffuser-05.jpg" alt="NOVARO diffuser design 5"></button>
-        <button class="thumb" type="button" data-image="novaro-diffuser-06.jpg" aria-label="View product image 6"><img src="novaro-diffuser-06.jpg" alt="NOVARO diffuser design 6"></button>
-        <button class="thumb" type="button" data-image="novaro-diffuser-07.webp" aria-label="View product image 7"><img src="novaro-diffuser-07.webp" alt="NOVARO diffuser design 7"></button>
-        <button class="thumb" type="button" data-image="novaro-diffuser-08.webp" aria-label="View product image 8"><img src="novaro-diffuser-08.webp" alt="NOVARO diffuser design 8"></button>
-      </div>
+    <section class="benefits">
+      <div class="benefit"><strong>Winter Comfort</strong><p>Cozy styles selected for the colder season.</p></div>
+      <div class="benefit"><strong>Your Style, Your Choice</strong><p>Three designs with colour and size options from EU 36 to 42.</p></div>
+      <div class="benefit"><strong>Secure Checkout</strong><p>Your payment is processed securely through Creem.</p></div>
     </section>
-
-    <section class="details">
-      <h2>SMALL DETAIL. BIG DIFFERENCE.</h2>
-      <p class="sub">A distinctive accessory designed to bring character and atmosphere to your car interior.</p>
-      <div class="features">
-        <div class="feature"><b>3D-INSPIRED DESIGN</b><p>A miniature car-inspired look that catches the eye.</p></div>
-        <div class="feature"><b>ATMOSPHERIC MIST</b><p>A visible mist effect that adds a unique touch to your cabin.</p></div>
-        <div class="feature"><b>MADE FOR YOUR CAR</b><p>A compact accessory created with your driving space in mind.</p></div>
-      </div>
-    </section>
-
-    <section class="bottom-cta">
-      <div class="eyebrow">A GIFT THAT MAKES EVERY DRIVE FEEL SPECIAL</div>
-      <h2>MAKE THIS CHRISTMAS DISTINCT.</h2>
-      <p><span style="text-decoration:line-through;color:#b6c1b8">€49.99</span> &nbsp; <strong style="color:#f6d98f;font-size:22px">€14.99</strong> · Christmas special price</p>
-      <button class="buy" id="buyButtonBottom" type="button">BUY NOW · €14.99</button>
-    </section>
-  </main>
-
-  <footer>NOVARO © 2026 · ALL RIGHTS RESERVED</footer>
-
-  <script>
-    const WORKER_URL = "https://otu-payment-backend.valac2210daniel.workers.dev";
-    const PRODUCT_KEY = "novaro";
-
-    document.querySelectorAll(".thumb").forEach((thumb) => {
-      thumb.addEventListener("click", () => {
-        document.getElementById("mainProductImage").src = thumb.dataset.image;
-        document.querySelectorAll(".thumb").forEach((item) => item.classList.remove("active"));
-        thumb.classList.add("active");
-      });
-    });
-
-    async function startCheckout(button) {
-      const status = document.getElementById("checkoutStatus");
-      const original = button.textContent;
-      button.disabled = true;
-      button.textContent = "CONNECTING...";
-      status.style.display = "block";
-      status.textContent = "Preparing your secure checkout. Please wait.";
-
-      try {
-        const response = await fetch(WORKER_URL + "/create-checkout", {
-          method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({product: PRODUCT_KEY})
-        });
-        const data = await response.json();
-        if (!response.ok || !data.checkout_url) {
-          throw new Error(data.error || "Checkout is not available right now.");
-        }
-        window.location.href = data.checkout_url;
-      } catch (error) {
-        status.textContent = error.message || "Something went wrong. Please try again.";
-        button.disabled = false;
-        button.textContent = original;
-      }
-    }
-
-    document.getElementById("buyButton").addEventListener("click", function(){ startCheckout(this); });
-    document.getElementById("buyButtonBottom").addEventListener("click", function(){ startCheckout(this); });
-  </script>
-</body>
-</html>
+    <section class="bottom-
