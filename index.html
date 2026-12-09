@@ -111,4 +111,38 @@
       <div class="benefit"><strong>Your Style, Your Choice</strong><p>Three designs with colour and size options from EU 36 to 42.</p></div>
       <div class="benefit"><strong>Secure Checkout</strong><p>Your payment is processed securely through Creem.</p></div>
     </section>
-    <section class="bottom-
+    <section class="bottom-cta"><div class="eyebrow">A LITTLE WINTER LUXURY</div><h2>Step Into the Season.</h2><p>Choose your VELORIA favourite while the Christmas offer is available.</p><a class="button" href="#collection">EXPLORE THE COLLECTION</a></section>
+  </main>
+  <footer>VELORIA © 2026 · ELEGANCE IN EVERY STEP</footer>
+  <script>
+    // This keeps the existing Cloudflare Worker endpoint.
+    // Before going live, configure the Worker and Creem with these three product keys.
+    const WORKER_URL = "https://otu-payment-backend.valac2210daniel.workers.dev";
+    const PRODUCT_KEYS = {1:"veloria_model_1",2:"veloria_model_2",3:"veloria_model_3"};
+    async function startCheckout(button, model) {
+      const status = document.getElementById("status" + model);
+      const original = button.textContent;
+      const colour = document.getElementById("color" + model).value;
+      const size = document.getElementById("size" + model).value;
+      button.disabled = true;
+      button.textContent = "CONNECTING...";
+      status.style.display = "block";
+      status.textContent = "Preparing your secure checkout. Please wait.";
+      try {
+        const response = await fetch(WORKER_URL + "/create-checkout", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({product: PRODUCT_KEYS[model], model, colour, size})
+        });
+        const data = await response.json();
+        if (!response.ok || !data.checkout_url) throw new Error(data.error || "Checkout is being configured. Please try again soon.");
+        window.location.href = data.checkout_url;
+      } catch (error) {
+        status.textContent = error.message || "Something went wrong. Please try again.";
+        button.disabled = false;
+        button.textContent = original;
+      }
+    }
+  </script>
+</body>
+</html>
