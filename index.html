@@ -54,6 +54,22 @@
     .bottom-cta{text-align:center;padding:65px 20px;background:var(--paper)}
     .bottom-cta p{color:var(--muted);font-size:14px;margin:12px 0 24px}
     footer{background:var(--dark);color:#d9d0c5;text-align:center;padding:24px;font-size:9px;letter-spacing:2px}
+
+    .checkout-modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(25,22,19,.68);padding:20px;overflow-y:auto;align-items:center;justify-content:center}
+    .checkout-modal.open{display:flex}
+    .checkout-panel{width:min(100%,560px);background:var(--paper);padding:28px;position:relative;box-shadow:0 18px 60px rgba(0,0,0,.25)}
+    .checkout-panel h2{font-size:32px;margin:0 36px 8px 0}
+    .checkout-intro{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 20px}
+    .checkout-close{position:absolute;right:18px;top:15px;border:0;background:transparent;font-size:28px;cursor:pointer;color:var(--ink)}
+    .checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .checkout-field{display:block;font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:700}
+    .checkout-field.full{grid-column:1/-1}
+    .checkout-field input{display:block;width:100%;margin-top:7px;padding:13px 11px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;min-height:44px;border-radius:0}
+    .checkout-summary{background:#f1ebe3;padding:13px;margin:17px 0;font-size:12px;line-height:1.7}
+    .checkout-submit{width:100%}.checkout-privacy{font-size:10px;color:var(--muted);line-height:1.5;margin:12px 0 0}
+    .checkout-error{display:none;color:var(--sale);font-size:12px;margin:10px 0}
+    @media(max-width:560px){.checkout-panel{padding:22px 17px}.checkout-grid{grid-template-columns:1fr}.checkout-field.full{grid-column:auto}}
+
     @media(max-width:850px){.hero{grid-template-columns:1fr}.hero-copy{padding:50px 8%}.hero-image{min-height:340px;max-height:430px}.products{grid-template-columns:1fr 1fr}.collection{padding:55px 5%}}
     @media(max-width:560px){.topbar{height:65px;padding:0 5%}.brand{font-size:23px}.topnote{font-size:8px}.products{grid-template-columns:1fr}.benefits{grid-template-columns:1fr;gap:22px}.hero-image{min-height:300px}}
   </style>
@@ -112,6 +128,30 @@
       <div class="benefit"><strong>Secure Checkout</strong><p>Your payment is processed securely through Creem.</p></div>
     </section>
     <section class="bottom-cta"><div class="eyebrow">A LITTLE WINTER LUXURY</div><h2>Step Into the Season.</h2><p>Choose your VELORIA favourite while the Christmas offer is available.</p><a class="button" href="#collection">EXPLORE THE COLLECTION</a></section>
+
+    <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="checkout-panel">
+        <button class="checkout-close" type="button" onclick="closeCheckout()" aria-label="Close">×</button>
+        <div class="eyebrow">VELORIA SECURE ORDER</div>
+        <h2 id="checkoutTitle">Complete Your Order</h2>
+        <p class="checkout-intro">Enter your contact and delivery details. You will continue to secure payment after submitting this form.</p>
+        <form id="customerForm">
+          <div class="checkout-grid">
+            <label class="checkout-field">FIRST NAME<input name="firstName" autocomplete="given-name" maxlength="60" required></label>
+            <label class="checkout-field">LAST NAME<input name="lastName" autocomplete="family-name" maxlength="60" required></label>
+            <label class="checkout-field full">PHONE NUMBER<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+ country code" required></label>
+            <label class="checkout-field full">COUNTRY<input name="country" autocomplete="country-name" maxlength="80" required></label>
+            <label class="checkout-field">CITY<input name="city" autocomplete="address-level2" maxlength="80" required></label>
+            <label class="checkout-field">POSTAL CODE<input name="postalCode" autocomplete="postal-code" maxlength="20" required></label>
+            <label class="checkout-field full">STREET, HOUSE NUMBER / APARTMENT<input name="address" autocomplete="street-address" maxlength="180" required></label>
+          </div>
+          <div class="checkout-summary" id="checkoutSummary"></div>
+          <div class="checkout-error" id="checkoutError" role="alert"></div>
+          <button class="button checkout-submit" id="checkoutSubmit" type="submit">CONTINUE TO SECURE PAYMENT</button>
+          <p class="checkout-privacy">Your details are used to process this order and arrange delivery. Please check that your information is correct.</p>
+        </form>
+      </div>
+    </div>
   </main>
   <footer>VELORIA © 2026 · ELEGANCE IN EVERY STEP</footer>
   <script>
@@ -152,33 +192,74 @@
       document.getElementById("modelPhoto3").src = images[colour];
     }
 
-    async function startCheckout(button, model) {
-      const status = document.getElementById("status" + model);
-      const original = button.textContent;
-      const colour = document.getElementById("color" + model).value;
-      const size = document.getElementById("size" + model).value;
-      button.disabled = true;
-      button.textContent = "CONNECTING...";
-      status.style.display = "block";
-      status.textContent = "Preparing your secure checkout. Please wait.";
+    let selectedOrder = null;
+
+    function startCheckout(button, model) {
+      selectedOrder = {
+        model,
+        product: PRODUCT_KEYS[model],
+        colour: document.getElementById("color" + model).value,
+        size: document.getElementById("size" + model).value
+      };
+      const names = {1:"Classic Cozy Boots",2:"Fluffy Cuff Boots",3:"Winter Snow Boots"};
+      document.getElementById("checkoutSummary").textContent =
+        names[model] + " · " + selectedOrder.colour + " · EU " + selectedOrder.size + " · €14.99";
+      document.getElementById("checkoutError").style.display = "none";
+      document.getElementById("checkoutModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.querySelector('#customerForm input[name="firstName"]').focus();
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkoutModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("checkoutModal").addEventListener("click", function(event) {
+      if (event.target === this) closeCheckout();
+    });
+
+    document.getElementById("customerForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+      if (!selectedOrder) return;
+      const form = event.currentTarget;
+      const submit = document.getElementById("checkoutSubmit");
+      const errorBox = document.getElementById("checkoutError");
+      const values = Object.fromEntries(new FormData(form).entries());
+      for (const key of Object.keys(values)) values[key] = String(values[key]).trim();
+      if (Object.values(values).some(value => !value)) {
+        errorBox.textContent = "Please complete all delivery fields.";
+        errorBox.style.display = "block";
+        return;
+      }
+      if (values.phone.replace(/[\s()+.-]/g, "").length < 7) {
+        errorBox.textContent = "Please enter a valid phone number, including country code.";
+        errorBox.style.display = "block";
+        return;
+      }
+      submit.disabled = true;
+      submit.textContent = "CONNECTING...";
+      errorBox.style.display = "none";
       try {
         const response = await fetch(WORKER_URL + "/create-checkout", {
           method: "POST",
           headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({product: PRODUCT_KEYS[model], model, colour, size})
+          body: JSON.stringify({...selectedOrder, customer: values})
         });
         const data = await response.json();
-        if (!response.ok || !data.checkout_url) throw new Error(data.error || "Checkout is being configured. Please try again soon.");
+        if (!response.ok || !data.checkout_url) throw new Error(data.error || "Could not prepare checkout. Please try again.");
         window.location.href = data.checkout_url;
       } catch (error) {
-        status.textContent = error.message || "Something went wrong. Please try again.";
-        button.disabled = false;
-        button.textContent = original;
+        errorBox.textContent = error.message || "Something went wrong. Please try again.";
+        errorBox.style.display = "block";
+        submit.disabled = false;
+        submit.textContent = "CONTINUE TO SECURE PAYMENT";
       }
-    }
+    });
 
     // Make the inline HTML button handlers accessible globally.
     window.startCheckout = startCheckout;
+    window.closeCheckout = closeCheckout;
     window.changeModel1Color = changeModel1Color;
     window.changeModel2Color = changeModel2Color;
     window.changeModel3Color = changeModel3Color;
